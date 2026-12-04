@@ -4,7 +4,6 @@ import AnimatedThemeToggler from '../ui/AnimatedThemeToggler';
 import { Button } from '../ui/Button';
 import { PageView } from '../../App';
 import {
-  ServicesPanel,
   IndustriesPanel,
   AcademyPanel,
   WorkPanel,
@@ -63,7 +62,6 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
   const изПоиска = useCallback(
     (url: string) => {
       if (url === '/') return onNavigate?.('home');
-      if (url.startsWith('/services/')) return onNavigate?.('service', { id: url.replace('/services/', '') });
       if (url.startsWith('/industries/')) return onNavigate?.('industry', { id: url.replace('/industries/', '') });
       if (url.startsWith('/blog/')) return onNavigate?.('blog-post', { id: url.replace('/blog/', '') });
       if (url.startsWith('/case-studies/')) return onNavigate?.('case-study', { id: url.replace('/case-studies/', '') });
@@ -73,6 +71,7 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
         '/work': 'work',
         '/services': 'services',
         '/pricing': 'pricing',
+        '/mosco': 'mosco',
         '/blog': 'blog',
         '/contact': 'contact',
         '/team': 'team',
@@ -130,7 +129,6 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
             {HEADER_SECTIONS.map((раздел) => {
               const общее = { onNavigate: (p: PageView, d?: NavigationData) => onNavigate?.(p, d), itemClass: пунктКласс };
               if (раздел.page === 'work') return <WorkPanel key={раздел.page} {...общее} />;
-              if (раздел.page === 'services') return <ServicesPanel key={раздел.page} {...общее} />;
               if (раздел.page === 'industries') return <IndustriesPanel key={раздел.page} {...общее} />;
               if (раздел.page === 'learn') return <LearnPanel key={раздел.page} {...общее} />;
               if (раздел.page === 'academy') return <AcademyPanel key={раздел.page} {...общее} />;
@@ -173,7 +171,7 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
               alt="Castells Logo"
               width="127"
               height="144"
-              className="w-8 h-8 object-contain"
+              className="w-8 h-8 object-contain brightness-0 dark:invert"
               loading="eager"
               fetchPriority="high"
             />

@@ -28,20 +28,16 @@ import { useTimeOnPage } from './lib/hooks/useTimeOnPage';
 
 // Lazy load components for performance
 const Hero = lazyWithRetry(() => import('./components/sections/Hero'));
-const Services = lazyWithRetry(() => import('./components/sections/Services'));
-const ServicesConstellation = lazyWithRetry(() => import('./components/sections/ServicesConstellationSection'));
-const Work = lazyWithRetry(() => import('./components/sections/Work'));
-const Industries = lazyWithRetry(() => import('./components/sections/Industries'));
 
 const Team = lazyWithRetry(() => import('./components/sections/Team'));
 const TrustSection = lazyWithRetry(() => import('./components/sections/TrustSection'));
 
-const CTA = lazyWithRetry(() => import('./components/sections/CTA'));
-const CasesGrid = lazyWithRetry(() => import('./components/sections/CasesGrid'));
 const FAQ = lazyWithRetry(() => import('./components/sections/FAQ'));
-const Problems = lazyWithRetry(() => import('./components/sections/Problems'));
 const HowWeStart = lazyWithRetry(() => import('./components/sections/HowWeStart'));
 const WorkShowcase = lazyWithRetry(() => import('./components/sections/WorkShowcase'));
+const OffYourPlate = lazyWithRetry(() => import('./components/sections/OffYourPlate'));
+const MoscoBand = lazyWithRetry(() => import('./components/sections/MoscoBand'));
+const TheLine = lazyWithRetry(() => import('./components/sections/TheLine'));
 const Compare = lazyWithRetry(() => import('./components/sections/Compare'));
 const FinalCTA = lazyWithRetry(() => import('./components/sections/FinalCTA'));
 
@@ -54,7 +50,6 @@ const TeamPage = lazyWithRetry(() => import('./components/pages/TeamPage'));
 const AuthorPage = lazyWithRetry(() => import('./components/pages/AuthorPage'));
 const BlogPage = lazyWithRetry(() => import('./components/pages/BlogPage'));
 const BlogPostDetail = lazyWithRetry(() => import('./components/pages/BlogPostDetail'));
-const ServicePage = lazyWithRetry(() => import('./components/pages/ServicePage'));
 const IndustryPage = lazyWithRetry(() => import('./components/pages/IndustryPage'));
 const AllServicesPage = lazyWithRetry(() => import('./components/pages/AllServicesPage'));
 const RosevillePage = lazyWithRetry(() => import('./components/pages/RosevillePage'));
@@ -63,6 +58,7 @@ const AnswerPage = lazyWithRetry(() => import('./components/pages/AnswerPage'));
 const AcademyPage = lazyWithRetry(() => import('./components/pages/AcademyPage'));
 const AcademyTrackPage = lazyWithRetry(() => import('./components/pages/AcademyTrackPage'));
 const AcademyLessonPage = lazyWithRetry(() => import('./components/pages/AcademyLessonPage'));
+const MoscoPage = lazyWithRetry(() => import('./components/pages/MoscoPage'));
 const PricingPage = lazyWithRetry(() => import('./components/pages/PricingPage'));
 const AllIndustriesPage = lazyWithRetry(() => import('./components/pages/AllIndustriesPage'));
 const ThankYouPage = lazyWithRetry(() => import('./components/pages/ThankYouPage'));
@@ -189,11 +185,12 @@ function App() {
                   </Suspense>
 
                   {/*
-                    Порядок с 14 ноября 2026, второй заход того же дня: первый
-                    экран, факты, проблема, сравнение, что берём на себя, как
-                    начинаем, кейсы, команда, ниши, вопросы, призыв. Фоны
-                    чередуются (светлый, тёмный, мятный), чтобы разделы не
-                    сливались в одну ленту.
+                    Порядок с 4 декабря 2026: первый экран, факты, что снимаем с
+                    владельца, линия от рекламы до отзыва, почему не нанять и не
+                    собрать по частям, как начинаем, кейсы, команда, вопросы,
+                    призыв. Список ниш с главной ушёл: двадцать направлений
+                    рядом с обещанием «начинаем с одного» спорили друг с другом.
+                    Раздел /industries остался, ссылка на него в подвале.
                   */}
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
@@ -202,22 +199,17 @@ function App() {
                   </LazySection>
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
-                      <Problems />
+                      <OffYourPlate />
                     </Suspense>
                   </LazySection>
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
-                      <Compare />
+                      <TheLine onNavigate={navigateTo} />
                     </Suspense>
                   </LazySection>
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
-                      <ServicesConstellation onNavigate={navigateTo} />
-                    </Suspense>
-                  </LazySection>
-                  <LazySection rootMargin="300px">
-                    <Suspense fallback={null}>
-                      <HowWeStart onNavigate={navigateTo} />
+                      <MoscoBand onNavigate={navigateTo} />
                     </Suspense>
                   </LazySection>
                   <LazySection rootMargin="300px">
@@ -227,12 +219,17 @@ function App() {
                   </LazySection>
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
-                      <Team onNavigate={navigateTo} />
+                      <Compare />
                     </Suspense>
                   </LazySection>
                   <LazySection rootMargin="300px">
                     <Suspense fallback={null}>
-                      <Industries />
+                      <HowWeStart onNavigate={navigateTo} />
+                    </Suspense>
+                  </LazySection>
+                  <LazySection rootMargin="300px">
+                    <Suspense fallback={null}>
+                      <Team onNavigate={navigateTo} />
                     </Suspense>
                   </LazySection>
                   <LazySection rootMargin="300px">
@@ -245,7 +242,6 @@ function App() {
                       <FinalCTA onNavigate={navigateTo} />
                     </Suspense>
                   </LazySection>
-
                 </>
               )}
 
@@ -308,15 +304,6 @@ function App() {
                 />
               )}
 
-              {currentPage === 'service' && (
-                <ServicePage
-                  onBack={() => navigateTo('home')}
-                  onNavigate={navigateTo}
-                  serviceName={selectedProject?.name}
-                  serviceId={selectedProject?.id ? String(selectedProject.id) : undefined}
-                />
-              )}
-
               {currentPage === 'industry' && (
                 <IndustryPage
                   onBack={() => navigateTo('home')}
@@ -331,6 +318,10 @@ function App() {
                   onBack={() => navigateTo('home')}
                   onNavigate={navigateTo}
                 />
+              )}
+
+              {currentPage === 'mosco' && (
+                <MoscoPage onNavigate={navigateTo} />
               )}
 
               {currentPage === 'pricing' && (

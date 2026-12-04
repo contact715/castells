@@ -6,7 +6,7 @@ import { trackSearch } from '../../lib/analytics';
 interface SearchResult {
   title: string;
   url: string;
-  type: 'page' | 'service' | 'industry' | 'case-study' | 'blog';
+  type: 'page' | 'industry' | 'case-study' | 'blog';
   description?: string;
 }
 
@@ -21,18 +21,12 @@ const searchIndex: SearchResult[] = [
   // Pages
   { title: 'Home', url: '/', type: 'page' },
   { title: 'About Us', url: '/about', type: 'page', description: 'Learn about Castells Media' },
-  { title: 'Services', url: '/services', type: 'page', description: 'Our marketing services' },
+  { title: 'What we take over', url: '/services', type: 'page', description: 'Everything we run for you' },
   { title: 'Work', url: '/work', type: 'page', description: 'Case studies and portfolio' },
   { title: 'Blog', url: '/blog', type: 'page', description: 'Marketing insights and strategies' },
   { title: 'Contact', url: '/contact', type: 'page', description: 'Get in touch with us' },
   { title: 'Team', url: '/team', type: 'page', description: 'Meet our team' },
 
-  // Services (add more as needed)
-  { title: 'Web Development', url: '/services/web-development', type: 'service' },
-  { title: 'Meta Ads', url: '/services/meta-ads', type: 'service' },
-  { title: 'Google Ads', url: '/services/google-ads', type: 'service' },
-  { title: 'SEO', url: '/services/seo', type: 'service' },
-  
   // Industries (add more as needed)
   { title: 'Construction', url: '/industries/construction', type: 'industry' },
   { title: 'Home Services', url: '/industries/home-services', type: 'industry' },

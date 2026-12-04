@@ -43,17 +43,19 @@ export interface Раздел {
 }
 
 export const SECTIONS: Раздел[] = [
+  // 4 декабря 2026: каталога услуг больше нет, в шапке только путь к разговору.
+  // Остальные разделы живы, они в подвале и в разметке для робота.
+  { label: 'What we take over', page: 'services', href: '/services', header: true },
   { label: 'Work', page: 'work', href: '/work', header: true },
-  { label: 'Services', page: 'services', href: '/services', header: true },
-  { label: 'Industries', page: 'industries', href: '/industries', header: true },
+  { label: 'Mosco', page: 'mosco', href: '/mosco', header: true },
   { label: 'Pricing', page: 'pricing', href: '/pricing', header: true },
-  { label: 'Learn', page: 'learn', href: '/learn', header: true },
   { label: 'About', page: 'about', href: '/about', header: true },
   { label: 'Contact', page: 'contact', href: '/contact', header: true },
 
-  { label: 'Academy', page: 'academy', href: '/academy', header: true },
-
   // Ниже — только подвал и разметка для робота.
+  { label: 'Industries', page: 'industries', href: '/industries', header: false },
+  { label: 'Learn', page: 'learn', href: '/learn', header: false },
+  { label: 'Academy', page: 'academy', href: '/academy', header: false },
   { label: 'Notes', page: 'blog', href: '/blog', header: false },
   { label: 'Team', page: 'team', href: '/team', header: false },
   { label: 'Roseville', page: 'roseville', href: '/roseville-marketing-agency', header: false },

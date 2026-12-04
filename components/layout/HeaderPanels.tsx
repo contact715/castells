@@ -1,6 +1,5 @@
 import React from 'react';
 import MegaPanel from '../ui/MegaPanel';
-import { SERVICE_CATEGORIES } from '../../data/services';
 import { INDUSTRY_CATEGORIES } from '../../data/industries';
 import { ACADEMY_TRACKS, ACADEMY_LESSONS, lessonsOfTrack } from '../../data/academy';
 import { CASE_STUDIES } from '../../constants';
@@ -31,51 +30,6 @@ interface HeaderPanelsProps {
 }
 
 const колонкаКласс = 'text-sm text-text-secondary dark:text-white/65 hover:text-accent-text dark:hover:text-accent-text transition-colors text-left block w-full truncate';
-
-export const ServicesPanel: React.FC<HeaderPanelsProps> = ({ onNavigate, itemClass }) => {
-  // У услуг, в отличие от ниш, нет поля type: в items лежат только услуги.
-  const всего = SERVICE_CATEGORIES.reduce((n, к) => n + к.items.length, 0);
-
-  return (
-    <MegaPanel
-      label="Services"
-      href="/services"
-      onOpenHub={() => onNavigate('services')}
-      className={itemClass}
-      rail={{
-        // 14 ноября 2026: это не каталог, а состав одного ведения. Счётчик
-        // «N услуг в M группах» читался как меню, из которого выбирают.
-        title: 'What we run for you',
-        count: `${всего} parts of one monthly service`,
-        text: 'Website, ads, local search, follow-up and tracking. One team runs all of it for one monthly fee.',
-        cta: 'Everything that is included',
-      }}
-    >
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5">
-        {SERVICE_CATEGORIES.map((категория) => (
-          <div key={категория.id}>
-            <h3 className="text-[10px] font-semibold tracking-wide text-text-secondary dark:text-white/50 mb-2">
-              {категория.label.toUpperCase()}
-            </h3>
-            <ul className="space-y-1.5">
-              {категория.items.map((услуга) => (
-                <li key={услуга.slug}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('service', { id: услуга.slug })}
-                    className={колонкаКласс}
-                  >
-                    {услуга.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </MegaPanel>
-  );
-};
 
 export const IndustriesPanel: React.FC<HeaderPanelsProps> = ({ onNavigate, itemClass }) => {
   const всего = INDUSTRY_CATEGORIES.reduce(

@@ -18,9 +18,9 @@ interface FinalCTAProps {
 }
 
 const ON_THE_CALL = [
-  'What we would build first, and what you already have that works',
-  'Which channels make sense for your trade and your city',
-  'The monthly fee, before you pay anything',
+  'What happened when we contacted your company as a customer',
+  'The one service we would start with, and why',
+  'What it costs, before you pay anything',
 ];
 
 const FinalCTA: React.FC<FinalCTAProps> = ({ onNavigate }) => {
@@ -38,13 +38,13 @@ const FinalCTA: React.FC<FinalCTAProps> = ({ onNavigate }) => {
           <div>
             <SectionMark onDark>Next step</SectionMark>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tight mb-5">
-              Tell us where
+              Keep the jobs,
               <br />
-              <span className="text-lime italic font-semibold">you are starting from</span>
+              <span className="text-lime italic font-semibold">hand us the rest</span>
             </h2>
             <p className="text-lg text-white/75 leading-relaxed max-w-xl">
               No site and no ads, or a setup that stopped bringing calls: both are fine. One call, and
-              you know what we would do and what it costs.
+              you know what is losing you jobs and what we would do about it.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ const FinalCTA: React.FC<FinalCTAProps> = ({ onNavigate }) => {
                 onClick={goToContact}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-button bg-lime text-forest font-semibold text-[15px] hover:bg-white transition-colors"
               >
-                Talk to us
+                Take it off my plate
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a href={`tel:${BUSINESS.phone}`} className="text-white font-medium hover:text-lime transition-colors">

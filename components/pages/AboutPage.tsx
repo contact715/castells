@@ -190,14 +190,14 @@ const AboutPage: React.FC<AboutPageProps> = React.memo(({ onNavigate }) => {
               What we do
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-normal text-text-primary dark:text-white mt-3 mb-3">
-              All your marketing, run every month
+              Your marketing department, without hiring one
             </h2>
             <p className="text-text-secondary dark:text-white/65 leading-relaxed mb-5">
               Website, ads on Google and Meta, local profiles, and follow-up that catches every request.
-              We build what is missing and run all of it for one monthly fee.
+              We build what is missing, run all of it and answer for all of it.
             </p>
             <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-text-primary dark:text-white group-hover:text-accent-text transition-colors">
-              See what is included
+              See what we take over
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </span>
           </button>

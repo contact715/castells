@@ -1,5 +1,4 @@
 import { PAGES, TITLE, DESCRIPTION, SITE, NOT_FOUND, HUBS } from '../scripts/page-meta.mjs';
-import { findServiceBySlug } from '../data/services';
 import { findIndustryBySlug } from '../data/industries';
 import { findPostById } from '../data/blog';
 import { findAnswer } from '../data/answers';
@@ -93,18 +92,6 @@ export function metaForPath(pathname: string): PageMeta {
   const готовая = ХАБЫ.get(путь) ?? СТАТИЧЕСКИЕ.get(путь);
   if (готовая) {
     return { title: готовая.title, description: готовая.description, canonical: адрес };
-  }
-
-  if (путь.startsWith('/services/')) {
-    // Искалка отдаёт пару «категория и элемент», нам нужен элемент.
-    const найдено = findServiceBySlug(путь.slice('/services/'.length));
-    if (найдено?.item) {
-      return {
-        title: TITLE.service(найдено.item.name),
-        description: DESCRIPTION.service(найдено.item.description),
-        canonical: адрес,
-      };
-    }
   }
 
   if (путь.startsWith('/industries/')) {

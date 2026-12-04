@@ -49,7 +49,7 @@ const DEPENDS_ON = [
 const MONEY_QUESTIONS = [
   {
     q: 'Why is the price not on the page?',
-    a: 'Because it is one fee for all of the work, and the work is different for every business. A number that fits a company with a finished site would be wrong for one starting from zero. You hear your number on the first call, before you pay anything.',
+    a: 'Because the work is different for every business. A number that fits a company with a finished site would be wrong for one starting from zero. You hear your number on the first call, before you pay anything.',
   },
   {
     q: 'Is there a setup fee?',
@@ -68,8 +68,12 @@ const MONEY_QUESTIONS = [
     a: 'No, and that is on purpose. The budget goes straight from your card to Google, Meta or Yelp. You see every dollar of it in your own account, and we never take a cut of it.',
   },
   {
+    q: 'What can cost extra?',
+    a: 'Three things, and you agree to each one first: an extra specialist when the work needs one, the subscription to Mosco, the system where your calls and requests land, and one-time things such as a photo shoot or print.',
+  },
+  {
     q: 'Can I pay for one part only?',
-    a: 'No. We do not sell a website, an ad setup or a CRM on their own. The fee covers the whole path, because that is the only way we can answer for the result of it.',
+    a: 'No. We do not sell a website, an ad setup or a CRM on their own. We run the whole way from the ad to the review, because that is the only way we can answer for it.',
   },
 ];
 
@@ -80,7 +84,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
     <>
       <SEO
         title="Pricing | Castells Media"
-        description="How pricing works at Castells Media: one monthly fee for all of your marketing, named on the first call. No setup fee, no contract. The ad budget is paid straight to Google and Meta."
+        description="How pricing works at Castells Media: one monthly fee, named on the first call, with your new website inside it. No setup fee, no contract. The ad budget is paid straight to Google and Meta."
         canonical="/pricing"
         keywords="marketing agency pricing, how much does marketing cost per month, full-service marketing for contractors"
         geoRegion="US-CA"
@@ -116,13 +120,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
               { label: 'Pricing', active: true },
             ]}
             badge="Pricing"
-            title="One monthly fee for all of it"
-            description="No setup fee, no contract. You hear the number on the first call, before you pay anything. The ad budget is yours and goes straight to Google, Meta and Yelp."
+            title="One fee, and no surprises after it"
+            description="You hear the number on the first call, before you pay anything. Whatever sits outside it is a separate line that you agree to first."
             onNavigate={onNavigate}
           />
 
           {/* Условия: то, что человек должен знать до созвона */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 rounded-card p-6 md:p-8 mb-6">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 rounded-card p-6 md:p-8 mb-6">
             {OFFER_TERMS.map((term, index) => (
               <motion.div
                 key={term.title}
@@ -169,7 +173,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('services')}
               className="mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-text-primary dark:text-white hover:text-accent-text transition-colors cursor-pointer"
             >
-              See each part in detail
+              Everything we take over
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </section>
@@ -209,7 +213,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between border-t border-black/5 dark:border-white/10 pt-8">
             <p className="text-text-secondary dark:text-white/60 max-w-xl leading-relaxed">
               Tell us what your business does and where you work. On the first call we will say plainly
-              what we would build, what we would run, and what the monthly fee is.
+              what we would start with and what it costs.
             </p>
             <button
               type="button"

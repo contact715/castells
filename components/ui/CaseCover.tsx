@@ -1,5 +1,4 @@
 import React from 'react';
-import OptimizedImage from './OptimizedImage';
 
 /*
   Обложка кейса.
@@ -21,29 +20,40 @@ interface CaseCoverProps {
   image?: string;
   client?: string;
   industry?: string;
+  /** Что на снимке. Бренд и макет нельзя подписывать «сайт, который мы построили». */
+  cover?: 'site' | 'design' | 'brand';
   className?: string;
-  sizes?: string;
   priority?: boolean;
 }
+
+/** Подпись обложки, одна на карточку, страницу кейса и читалку экрана. */
+export const coverAlt = (client: string, cover: 'site' | 'design' | 'brand' = 'site') =>
+  cover === 'brand'
+    ? `Brand design for ${client}`
+    : cover === 'design'
+      ? `Design of the new ${client} website`
+      : `The website we built for ${client}`;
 
 const CaseCover: React.FC<CaseCoverProps> = ({
   image,
   client = '',
   industry,
+  cover,
   className = '',
-  sizes,
   priority = false,
 }) => {
   if (image) {
     return (
-      <OptimizedImage
+      /*
+        Обычный img, а не OptimizedImage: та заворачивает картинку в коробку
+        1600x1000 точек, и на узкой карточке был виден только верхний угол.
+      */
+      <img
         src={image}
-        alt={`${client} — the site we built`}
+        alt={coverAlt(client, cover)}
         className={className}
         loading={priority ? 'eager' : 'lazy'}
-        width={1600}
-        height={1000}
-        sizes={sizes}
+        decoding="async"
       />
     );
   }

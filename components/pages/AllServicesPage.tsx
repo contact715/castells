@@ -2,7 +2,6 @@ import React from 'react';
 import { m as motion } from 'framer-motion';
 import { ArrowRight, Globe, Megaphone, Workflow, BarChart3 } from 'lucide-react';
 import { PageHeader } from '../ui/PageHeader';
-import { findServiceBySlug } from '../../data/services';
 import { PageView } from '../../App';
 import { NavigationData } from '../../types';
 import SEO from '../ui/SEO';
@@ -21,8 +20,10 @@ import { OFFER_PARTS, OFFER_STEPS, OFFER_TERMS } from '../../config/offer.mjs';
   на один вопрос: что именно входит в ведение.
 
   Четыре части, шаги и условия читаются из config/offer.mjs, те же самые
-  стоят на главной и на странице /pricing. Под каждой частью ссылки на
-  страницы, где она разобрана подробно. Цен нет: их называют на созвоне.
+  стоят на главной и на странице /pricing. Цен нет: их называют на созвоне.
+
+  4 декабря 2026 сняты страницы отдельных услуг, а с ними и ссылки «In detail»
+  под каждой частью. Это единственная страница о том, что мы делаем.
 */
 
 interface AllServicesPageProps {
@@ -43,8 +44,8 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
   return (
     <>
       <SEO
-        title="What is included | Castells Media"
-        description="Full-service marketing for home service businesses: website and local profiles, Google and Meta ads, CRM and follow-up, tracking and weekly reporting. One monthly fee."
+        title="What we take over | Castells Media"
+        description="Full-service marketing for home service businesses: website and local profiles, Google and Meta ads, CRM and follow-up, tracking and weekly reporting. One person in charge."
         canonical="/services"
         keywords="full-service marketing for contractors, HVAC marketing, Google Ads management, Meta Ads management, local SEO, CRM"
         geoRegion="US-CA"
@@ -57,7 +58,7 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
         data={{
           itemListElement: [
             { name: 'Home', item: `${siteUrl}/` },
-            { name: 'Services', item: `${siteUrl}/services` },
+            { name: 'What we take over', item: `${siteUrl}/services` },
           ],
         }}
       />
@@ -67,21 +68,17 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
           <PageHeader
             breadcrumbs={[
               { label: 'Home', action: () => onNavigate('home') },
-              { label: 'Services', active: true },
+              { label: 'What we take over', active: true },
             ]}
-            badge="Services"
-            title="Everything we run for you, every month"
-            description="We do not sell these one by one. You get all four parts for one monthly fee: we build what is missing and then run all of it."
+            badge="What we take over"
+            title="All of your marketing, and the worry that comes with it"
+            description="There is nothing to pick from here. We build what is missing, run every part of it and answer for how they work together."
             onNavigate={onNavigate}
           />
 
           <div className="flex flex-col gap-4 md:gap-6 mb-6">
             {OFFER_PARTS.map((part, index) => {
               const Icon = ICONS[part.id] ?? Globe;
-              const pages = part.slugs
-                .map((slug) => findServiceBySlug(slug)?.item)
-                .filter((item): item is NonNullable<typeof item> => Boolean(item));
-
               return (
                 <motion.section
                   key={part.id}
@@ -101,7 +98,7 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
                       </h2>
                     </div>
                     <span className="text-[11px] tracking-wide text-text-secondary dark:text-white/55">
-                      Part {index + 1} of {OFFER_PARTS.length}, included
+                      {part.short}
                     </span>
                   </div>
 
@@ -119,24 +116,6 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
                       ))}
                     </ul>
 
-                    {pages.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-black/5 dark:border-white/10">
-                        <span className="text-xs font-semibold tracking-wide text-text-secondary dark:text-white/50">
-                          In detail
-                        </span>
-                        {pages.map((item) => (
-                          <button
-                            key={item.slug}
-                            type="button"
-                            onClick={() => onNavigate('service', { id: item.slug, name: item.name })}
-                            className="inline-flex items-center gap-1 text-sm text-text-primary dark:text-white/80 hover:text-accent-text transition-colors cursor-pointer"
-                          >
-                            {item.name}
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </motion.section>
               );
@@ -167,7 +146,7 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
               The terms, in plain words
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 mb-8">
               {OFFER_TERMS.map((term) => (
                 <div key={term.title}>
                   <h3 className="font-display text-lg font-semibold text-text-primary dark:text-white mb-2">
@@ -181,14 +160,14 @@ const AllServicesPage: React.FC<AllServicesPageProps> = ({ onNavigate }) => {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-6 border-t border-black/5 dark:border-white/10">
               <p className="text-sm text-text-secondary dark:text-white/60 grow">
                 Tell us what your business does and where. On the first call we will say plainly what
-                we would build, what we would run, and what the monthly fee is.
+                we would start with and what it costs.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
                 className="inline-flex items-center gap-2 self-start sm:self-auto shrink-0 px-6 py-3 rounded-button bg-black text-white dark:bg-white dark:text-black font-medium text-[15px] hover:opacity-90 transition-opacity cursor-pointer"
               >
-                Talk to us
+                Take it off my plate
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

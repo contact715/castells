@@ -1,88 +1,121 @@
 import React from 'react';
-import { Check, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { SectionMark } from '../ui/SectionMark';
 
 /*
-  Таблица «по частям или целиком», добавлена 14 ноября 2026.
+  Три способа закрыть маркетинг. Таблица появилась 14 ноября 2026 с двумя
+  столбцами, 4 декабря добавлен третий: «нанять своего». Заголовок первого
+  экрана обещает отдел без найма, и вопрос «а почему не нанять?» встаёт сам.
 
-  Сравниваем не себя с «типичным агентством», а два способа покупать
-  маркетинг: по частям у разных людей и целиком у одной команды. Левый
-  столбец описывает то, что следует из самой схемы «каждый отвечает за своё»,
-  а не чьи-то грехи. Правый — только наши условия из config/offer.mjs и то,
-  что уже обещано на странице цен.
-
-  Чужих цен, чужих сроков и слов «обычно берут N долларов» здесь нет: такие
-  числа нам нечем подтвердить.
+  Чужих цен и зарплат здесь нет: такие числа нам нечем подтвердить. Описано
+  то, что следует из самой схемы, а не чьи-то грехи.
 */
 
 const ROWS = [
   {
-    topic: 'Who answers for the result',
-    pieces: 'Each vendor for their own piece. Nobody for the booked job.',
-    whole: 'One team, for the whole path from the search to the booked job.',
+    topic: 'Who answers for the booked job',
+    vendors: 'Nobody. Each vendor answers for their own piece.',
+    hire: 'One person, for the parts they know how to do.',
+    us: 'We do, for the whole way from the ad to the review.',
   },
   {
-    topic: 'Who you talk to',
-    pieces: 'A web person, an ads person, a CRM person, each with their own schedule.',
-    whole: 'One person who does the work. The same one every week.',
+    topic: 'What gets done',
+    vendors: 'What you remembered to order.',
+    hire: 'What one pair of hands gets to.',
+    us: 'Site, ads, profiles, reviews, follow-up and numbers.',
   },
   {
     topic: 'What you pay',
-    pieces: 'A setup fee for each piece, then several monthly bills.',
-    whole: 'One monthly fee. No setup fee: the build is inside it.',
-  },
-  {
-    topic: 'After the launch',
-    pieces: 'The setup is delivered. Running it is a separate conversation.',
-    whole: 'We run all of it every month. That is the product.',
-  },
-  {
-    topic: 'When the calls drop',
-    pieces: 'You find out which vendor to ask, and each points at the others.',
-    whole: 'We already see it in the weekly report, and it is ours to fix.',
+    vendors: 'A setup for each piece, then several monthly bills.',
+    hire: 'Salary, taxes and tools, plus the people they still need.',
+    us: 'One monthly fee with the site inside. Extras and ads on their own lines.',
   },
   {
     topic: 'Your time',
-    pieces: 'You manage the vendors between jobs.',
-    whole: 'A few minutes a week to read one report.',
+    vendors: 'You manage vendors between jobs.',
+    hire: 'You manage an employee between jobs.',
+    us: 'A few minutes a week to read one report.',
+  },
+  {
+    topic: 'Who asks “what is going on?”',
+    vendors: 'You do, three times, in three chats.',
+    hire: 'You do, every Monday.',
+    us: 'Nobody. We come to you with what was done and what is next.',
   },
   {
     topic: 'If you stop',
-    pieces: 'Depends on whose name the site and the accounts are in.',
-    whole: 'Month to month. The site, accounts and customer list are yours.',
+    vendors: 'Depends on whose name the site and accounts are in.',
+    hire: 'You let a person go and start looking again.',
+    us: 'Month to month. The site, accounts and customer list stay yours.',
   },
 ];
+
+const COLUMNS = [
+  { key: 'vendors', label: 'Three vendors' },
+  { key: 'hire', label: 'Hire someone' },
+  { key: 'us', label: 'Castells' },
+] as const;
 
 const Compare: React.FC = () => (
   <section className="py-16 md:py-24 bg-forest text-white relative overflow-hidden">
     <div className="container mx-auto px-6 relative">
       <div className="mb-10 md:mb-12 max-w-2xl">
-        <SectionMark onDark>Two ways to buy marketing</SectionMark>
+        <SectionMark onDark>Three ways to get marketing done</SectionMark>
         <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tight">
-          In pieces from three vendors,
+          Two of them
           <br />
-          <span className="text-lime italic font-semibold">or all of it from one team</span>
+          <span className="text-lime italic font-semibold">give you another job</span>
         </h2>
       </div>
 
-      {/* На телефоне каждая строка складывается в карточку */}
-      <div className="rounded-card overflow-hidden border border-white/15">
-        <div className="hidden md:grid grid-cols-[0.8fr_1fr_1fr] text-xs font-semibold tracking-[0.12em] uppercase">
-          <div className="p-5 bg-forest-deep text-white/50" />
-          <div className="p-5 bg-forest-deep text-white/70 border-l border-white/10">Bought in pieces</div>
-          <div className="p-5 bg-lime text-forest">Full-service with Castells</div>
-        </div>
+      {/* Компьютер: таблица */}
+      <div className="hidden lg:block rounded-card overflow-hidden border border-white/15">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr>
+              <td className="p-5 bg-forest-deep w-[20%]" />
+              {COLUMNS.map((column) => (
+                <th
+                  key={column.key}
+                  scope="col"
+                  className={`p-5 font-display text-xl font-semibold w-[26%] ${column.key === 'us' ? 'bg-lime text-forest' : 'bg-forest-deep text-white/80'}`}
+                >
+                  {column.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((row) => (
+              <tr key={row.topic} className="border-t border-white/10">
+                <th scope="row" className="p-5 font-display text-lg font-semibold align-top">{row.topic}</th>
+                <td className="p-5 align-top text-white/70">{row.vendors}</td>
+                <td className="p-5 align-top text-white/70">{row.hire}</td>
+                <td className="p-5 align-top bg-lime/95 text-forest font-medium">
+                  <span className="flex items-start gap-3">
+                    <Check className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+                    {row.us}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Телефон: карточка на каждую строку */}
+      <div className="lg:hidden flex flex-col gap-4">
         {ROWS.map((row) => (
-          <div key={row.topic} className="grid grid-cols-1 md:grid-cols-[0.8fr_1fr_1fr] border-t border-white/10 first:border-t-0 md:first:border-t">
-            <div className="p-5 pb-2 md:pb-5 font-display text-lg font-semibold">{row.topic}</div>
-            <div className="px-5 py-2 md:p-5 md:border-l border-white/10 flex items-start gap-3 text-white/70">
-              <X className="w-4 h-4 shrink-0 mt-1 text-white/40" aria-hidden="true" />
-              <span><span className="md:hidden block text-[11px] font-semibold tracking-[0.12em] uppercase text-white/45 mb-1">Bought in pieces</span>{row.pieces}</span>
-            </div>
-            <div className="px-5 pt-2 pb-5 md:p-5 bg-white/[0.07] md:bg-lime/95 md:text-forest flex items-start gap-3 font-medium">
-              <Check className="w-4 h-4 shrink-0 mt-1 text-lime md:text-forest" aria-hidden="true" />
-              <span><span className="md:hidden block text-[11px] font-semibold tracking-[0.12em] uppercase text-lime mb-1">Full-service with Castells</span>{row.whole}</span>
-            </div>
+          <div key={row.topic} className="rounded-card overflow-hidden border border-white/15">
+            <h3 className="font-display text-xl font-semibold px-5 pt-5 pb-3">{row.topic}</h3>
+            <dl className="px-5 pb-4 space-y-3 text-white/75">
+              <div><dt className="text-sm text-white/55">Three vendors</dt><dd>{row.vendors}</dd></div>
+              <div><dt className="text-sm text-white/55">Hire someone</dt><dd>{row.hire}</dd></div>
+            </dl>
+            <p className="bg-lime text-forest font-medium px-5 py-4">
+              <span className="block text-sm font-semibold">Castells</span>
+              {row.us}
+            </p>
           </div>
         ))}
       </div>

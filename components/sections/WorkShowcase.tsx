@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, Quote } from 'lucide-react';
 import type { NavigateFn } from '../../types';
 import { CASE_STUDIES, type CaseStudy } from '../../constants';
+import CaseCover, { coverAlt } from '../ui/CaseCover';
 import { SectionMark } from '../ui/SectionMark';
 
 /*
@@ -17,6 +18,10 @@ import { SectionMark } from '../ui/SectionMark';
   мы построили, и слова владельца. Остальные идут плитками с фирменной
   обложкой. Плитка честно говорит, что мы делали, и не притворяется снимком.
 
+  4 декабря 2026: плитки без снимков заменены кадрами. У шести клиентов есть
+  настоящие сайты и бренды, снятые с живых страниц и из гайдлайнов. Кейс без
+  запуска подписан: видно, на каком он шаге.
+
   Чего здесь по-прежнему нет: чисел результата. Подтверждённых замеров по
   клиентам у нас нет, и правило сайта прежнее. Когда владелец пришлёт цифры
   или видео от клиентов, место для них — крупная карточка.
@@ -26,12 +31,9 @@ interface WorkShowcaseProps {
   onNavigate?: NavigateFn;
 }
 
-/** Три оттенка обложки, чтобы плитки не сливались. Все из тона акцента. */
-const TILE_TONES = ['bg-forest', 'bg-[#11503C]', 'bg-forest-deep', 'bg-[#16614A]'];
-
 const WorkShowcase: React.FC<WorkShowcaseProps> = ({ onNavigate }) => {
   const featured = CASE_STUDIES.find((cs) => cs.image && cs.testimonial) ?? CASE_STUDIES[0];
-  const others = CASE_STUDIES.filter((cs) => cs.id !== featured.id).slice(0, 4);
+  const others = CASE_STUDIES.filter((cs) => cs.id !== featured.id).slice(0, 6);
 
   const open = (project: CaseStudy) => (event: React.MouseEvent) => {
     if (!onNavigate) return;
@@ -55,8 +57,8 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ onNavigate }) => {
               Clients you can look up
             </h2>
             <p className="text-lg text-text-secondary dark:text-white/60 leading-relaxed mt-4">
-              Every company here is real. Where we built the site, the link opens it, so you can check
-              the work yourself before you talk to us.
+              The brand, the van, the site, the booking: for most of them we did it all, so it looks
+              like one company wherever a customer meets it.
             </p>
           </div>
           <a
@@ -84,7 +86,7 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ onNavigate }) => {
             {featured.image && (
               <span
                 role="img"
-                aria-label={`${featured.client} — the site we built`}
+                aria-label={coverAlt(featured.client, featured.cover)}
                 className="absolute inset-0 bg-cover bg-left-top group-hover:scale-[1.02] transition-transform duration-500"
                 style={{ backgroundImage: `url(${featured.image})` }}
               />
@@ -135,25 +137,37 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Остальные кейсы плитками */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {others.map((project, index) => (
+        {/* Остальные кейсы: снимок, имя и что мы взяли на себя */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10 mt-10 md:mt-12">
+          {others.map((project) => (
             <a
               key={project.id}
               href={`/case-studies/${encodeURIComponent(project.id)}`}
               onClick={open(project)}
-              className={`group relative overflow-hidden rounded-card text-white p-6 min-h-[260px] flex flex-col ${TILE_TONES[index % TILE_TONES.length]}`}
+              className="group block"
             >
-              <div className="absolute -right-8 -top-8 w-32 h-32 slash-stripes-light pointer-events-none" aria-hidden="true" />
-              <p className="relative text-[11px] font-semibold tracking-[0.12em] uppercase text-lime mb-3">
-                {project.industry}
-              </p>
-              <h3 className="relative font-display text-2xl font-semibold leading-tight mb-1">{project.client}</h3>
-              <p className="relative text-sm text-white/65 mb-4">{project.location}</p>
-              <p className="relative text-sm text-white/80 leading-relaxed mb-5">{project.description}</p>
-              <span className="relative mt-auto inline-flex items-center gap-2 text-sm font-semibold text-lime">
-                Read the case
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <span className="relative block aspect-[16/10] rounded-card overflow-hidden border border-black/10 dark:border-white/10">
+                <CaseCover
+                  image={project.image}
+                  cover={project.cover}
+                  client={project.client}
+                  industry={project.industry}
+                  className="absolute inset-0 w-full h-full! object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                />
+                {project.status && (
+                  <span className="absolute left-3 bottom-3 px-3 py-1.5 rounded-element bg-lime text-forest text-xs font-semibold">
+                    {project.status}
+                  </span>
+                )}
+              </span>
+              <span className="flex items-baseline justify-between gap-4 mt-4">
+                <span className="font-display text-2xl leading-tight text-text-primary dark:text-white group-hover:text-accent-text transition-colors">
+                  {project.client}
+                </span>
+                <ArrowRight className="w-4 h-4 shrink-0 text-accent-text group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </span>
+              <span className="block text-[15px] text-text-secondary dark:text-white/60 mt-1.5">
+                {project.services.join(', ')}
               </span>
             </a>
           ))}

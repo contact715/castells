@@ -18,6 +18,7 @@
 // 14 ноября 2026: цены на сайте больше не публикуются, владелец называет их
 // на созвоне. Вместо цен описания страниц берут условия и состав ведения из
 // config/offer.mjs — тот же источник, что у главной и страницы услуг.
+import { MOSCO, MOSCO_DOES, MOSCO_WE_DO } from '../config/mosco.mjs';
 import { OFFER, TERMS_SENTENCE, PARTS_SENTENCE } from '../config/offer.mjs';
 
 export const SITE = {
@@ -32,17 +33,17 @@ export const SITE = {
 export const PAGES = [
   {
     path: '/',
-    title: 'Castells Media | Full-service marketing for home service businesses',
+    title: 'Castells Media | Your marketing department, without hiring one',
     description:
-      'One team runs all of your marketing every month: website, Google and Meta ads, local profiles and follow-up. For home service companies. Roseville, CA.',
-    h1: 'All your marketing, run for you every month',
+      'We take over all of the marketing for home service companies: website, ads, Google and Yelp, reviews and follow-up. One person in charge. Roseville, CA.',
+    h1: 'Your marketing department, without hiring one',
     intro:
       `${OFFER.summary} For ${OFFER.audience}. Based in Roseville, California, working with contractors across the US.`,
     body: [
       'Working with estimate-driven businesses since June 2017: kitchen and furniture manufacturing first, then HVAC. Five sales departments built from nothing, six furniture showrooms opened.',
       `What we run for you every month: ${PARTS_SENTENCE}. We do not sell these one by one or as one-time setups.`,
       TERMS_SENTENCE,
-      'Clients whose sites we built: Roman Service (HVAC, North Port, Florida) — acromanservice.com.',
+      'Clients whose sites we built: Roman Service (HVAC, North Port, Florida), A Plus Heating & Air (Citrus Heights, California), IKYB HVAC Services (Los Angeles), Royal Remodeling & Design (Sarasota, Florida), Appliance Repair Clinic and Cool Doc HVAC (Los Angeles).',
       'Roman, owner of Roman Service LLC: "I honestly didn\'t expect it to work so fast. I was always skeptical about advertising because before it just ate up the budget with no result. But here I see real calls, requests, people who really need HVAC system installation."',
     ],
   },
@@ -57,21 +58,34 @@ export const PAGES = [
   },
   {
     path: '/services',
-    title: 'What is included | Castells Media',
+    title: 'What we take over | Castells Media',
     description:
-      'Full-service marketing, run every month: website and local profiles, Google and Meta ads, CRM and follow-up, tracking and a weekly report. One monthly fee.',
-    h1: 'Everything we run for you, every month',
+      'Website and local profiles, ads on Google, Meta and Yelp, CRM and follow-up, tracking and a weekly report. We run all of it and answer for all of it.',
+    h1: 'All of your marketing, and the worry that comes with it',
     intro:
-      'We do not sell these one by one. You get all four parts for one monthly fee: we build what is missing and then run all of it.',
+      'There is nothing to pick from here. We build what is missing, run every part of it and answer for how they work together.',
+  },
+  {
+    path: '/mosco',
+    title: 'Official Mosco partner | Castells Media',
+    description:
+      'Mosco is where every call, form and message lands. Castells Media is an official Mosco partner: we set it up for your company and keep it running.',
+    h1: 'Every request lands here, even while you are on the roof',
+    intro: MOSCO.short,
+    body: [
+      ...MOSCO_DOES.map((пункт) => `${пункт.title}. ${пункт.text}`),
+      `What we do with it for you: ${MOSCO_WE_DO.join('; ')}.`,
+      MOSCO.plain,
+    ],
   },
   {
     path: '/pricing',
     title: 'Pricing | Castells Media',
     description:
-      'One monthly fee for all of your marketing, named on the first call. No setup fee, no contract. The ad budget goes straight to Google, Meta and Yelp.',
-    h1: 'One monthly fee for all of it',
+      'One monthly fee, named on the first call, with your new website inside it. No setup fee, no contract. The ad budget goes straight to Google, Meta and Yelp.',
+    h1: 'One fee, and no surprises after it',
     intro:
-      'No setup fee, no contract. You hear the number on the first call, before you pay anything. The ad budget is yours and goes straight to Google, Meta and Yelp.',
+      'You hear the number on the first call, before you pay anything. Whatever sits outside it is a separate line that you agree to first.',
   },
   {
     path: '/roseville-marketing-agency',
@@ -203,7 +217,6 @@ export const PAGES = [
 const МАРКА = 'Castells Media';
 
 export const TITLE = {
-  service: (name) => `${name} for home service businesses | ${МАРКА}`,
   industry: (name) => `${name} marketing | ${МАРКА}`,
   post: (title) => `${title} | ${МАРКА}`,
   answer: (question) => `${question} | ${МАРКА}`,
@@ -233,12 +246,9 @@ export const HUBS = {
 };
 
 export const DESCRIPTION = {
-  service: (description) =>
-    `${description} ${МАРКА}, Roseville, California, working with contractors across the US.`,
   // До 27 августа 2026 здесь стояла фраза «Websites, Google and Meta ads and
   // follow-up for X businesses» перед адресом — общие слова, которые сами по
   // себе занимали больше ста символов и толкали 18 из 20 ниш за порог в 165.
-  // Короче и по факту то же самое, что у услуг (DESCRIPTION.service выше).
   industry: (description) => `${description} ${МАРКА}, Roseville, California, working with contractors across the US.`,
   post: (excerpt) => excerpt,
   answer: (short) => short,

@@ -43,6 +43,9 @@ import { SectionMark } from '../ui/SectionMark';
   одно: полное ведение маркетинга каждый месяц. Заголовок говорит это прямо,
   текст под ним берётся из config/offer.mjs, чтобы первый экран, описание
   для поиска и страница услуг говорили одно и то же.
+
+  4 декабря 2026: «marketing director for rent» клиент не понимает, а «отдел
+  маркетинга без найма» понимает сразу. Кнопка говорит его словами.
 */
 
 interface HeroProps {
@@ -64,12 +67,12 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           <div>
             <SectionMark>Castells Media · Roseville, California</SectionMark>
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.05] tracking-tight text-text-primary mb-6">
-              All your marketing,
+              Your marketing department,
               <br />
-              <span className="text-accent-text italic font-semibold">run for you every month</span>
+              <span className="text-accent-text italic font-semibold">without hiring one</span>
             </h1>
             <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8 max-w-xl">
-              {OFFER.summary} For {OFFER.audience}.
+              {OFFER.summary} You do the jobs.
             </p>
             <div className="flex flex-wrap gap-4 items-center mb-8">
               <Button
@@ -78,14 +81,14 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 size="md"
                 className="inline-flex items-center gap-2 group"
               >
-                Talk to us
+                Take it off my plate
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
               <ContactButtons defaultExpanded={null} />
             </div>
             {/* Условия одной строкой: то, что у конкурентов узнают на третьем звонке */}
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
-              {['One monthly fee', 'No setup fee', 'No contract', 'Everything in your name'].map((term) => (
+              {['One person in charge', 'New site included', 'No contract', 'Everything in your name'].map((term) => (
                 <li key={term} className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
                   {term}
@@ -120,7 +123,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </div>
             <div className="relative sm:absolute sm:-left-14 sm:bottom-28 mt-4 sm:mt-0 bg-white dark:bg-[#222] border border-black/10 dark:border-white/10 rounded-inner shadow-spatial-xl p-4 w-full sm:w-56">
               <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-text-secondary dark:text-white/60 mb-3">
-                We run for you
+                We take over
               </p>
               <ul className="space-y-2">
                 {OFFER_PARTS.map((part) => (

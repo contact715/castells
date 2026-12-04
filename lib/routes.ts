@@ -21,7 +21,6 @@ export const titleize = (value: string) =>
 
 export const buildBlogPostPath = (id?: string | number) => (id != null ? `/blog/${encodeURIComponent(String(id))}` : '/blog');
 export const buildCaseStudyPath = (id?: string | number) => (id != null ? `/case-studies/${encodeURIComponent(String(id))}` : '/work');
-export const buildServicePath = (slug?: string) => (slug ? `/services/${encodeURIComponent(slug)}` : '/services');
 export const buildIndustryPath = (slug?: string) => (slug ? `/industries/${encodeURIComponent(slug)}` : '/industries');
 export const buildAuthorPath = (id?: string) => (id ? `/team/${encodeURIComponent(id)}` : '/team');
 
@@ -43,8 +42,7 @@ export const routeFromPathname = (pathname: string): { page: PageView; data?: Na
   }
 
   if (clean.startsWith('/services/')) {
-    const id = decodeURIComponent(clean.replace('/services/', ''));
-    if (id) return { page: 'service', data: { id, name: titleize(id) } };
+    // Страниц отдельных услуг нет с 4 декабря 2026, старый адрес ведёт на общую.
     return { page: 'services' };
   }
 
@@ -95,6 +93,8 @@ export const routeFromPathname = (pathname: string): { page: PageView; data?: Na
       return { page: 'team' };
     case '/services':
       return { page: 'services' };
+    case '/mosco':
+      return { page: 'mosco' };
     case '/pricing':
       return { page: 'pricing' };
     case '/roseville-marketing-agency':
@@ -134,6 +134,8 @@ export const pathnameFromRoute = (page: PageView, data?: NavigationData | null):
       return buildCaseStudyPath(data?.id);
     case 'about':
       return '/about';
+    case 'mosco':
+      return '/mosco';
     case 'pricing':
       return '/pricing';
     case 'roseville':
@@ -162,8 +164,6 @@ export const pathnameFromRoute = (page: PageView, data?: NavigationData | null):
       return buildAuthorPath(data?.id != null ? String(data.id) : undefined);
     case 'services':
       return '/services';
-    case 'service':
-      return buildServicePath(data?.id != null ? String(data.id) : undefined);
     case 'industries':
       return '/industries';
     case 'industry':

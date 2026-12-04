@@ -33,25 +33,21 @@ const РАБОТЫ = [
     заголовок: 'A website that turns a search into a call',
     текст:
       'Someone who found you on their phone should see what you do, where you work and how to reach you without pinching the screen. That is the whole job of the site.',
-    услуга: 'web-development',
   },
   {
     заголовок: 'Google and Meta running for your service area',
     текст:
       'Ads set to the towns you actually drive to, watched every week, with a report in plain numbers instead of a dashboard nobody opens.',
-    услуга: 'google-ads-ppc',
   },
   {
     заголовок: 'Found on the map, not just in search',
     текст:
       'Google Business Profile and Yelp filled in properly, with reviews collected and answered. For a local trade this is often the cheapest source of calls.',
-    услуга: 'seo-content',
   },
   {
     заголовок: 'Nothing sits unanswered',
     текст:
       'Calls, forms and messages land in one place, and a missed call gets followed up instead of turning into a job for the next company.',
-    услуга: 'crm-pipelines',
   },
 ];
 
@@ -183,7 +179,7 @@ const RosevillePage: React.FC<RosevillePageProps> = ({ onNavigate }) => {
                 <motion.button
                   key={работа.заголовок}
                   type="button"
-                  onClick={() => onNavigate('service', { id: работа.услуга })}
+                  onClick={() => onNavigate('services')}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
@@ -246,8 +242,8 @@ const RosevillePage: React.FC<RosevillePageProps> = ({ onNavigate }) => {
                   What it costs
                 </h2>
                 <p className="text-text-secondary dark:text-white/65 text-base leading-relaxed max-w-2xl">
-                  One monthly fee for all of the work, named on the first call. No setup fee. Month to
-                  month, no contract. The ad budget goes straight to Google, Meta and Yelp from your own
+                  One monthly fee, named on the first call, with the new website inside it. Anything extra is
+                  agreed first. No setup fee, month to month, no contract. The ad budget goes straight to Google, Meta and Yelp from your own
                   account and we never take a cut of it.
                 </p>
               </div>

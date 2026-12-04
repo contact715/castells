@@ -121,15 +121,7 @@ function readSections(блок) {
 }
 
 async function readCatalog() {
-  const услуги = [];
   const ниши = [];
-
-  const s = await readFile(path.join(ROOT, 'data/services.ts'), 'utf8');
-  const реУслуга = new RegExp(String.raw`\{\s*slug:\s*${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА},\s*name:\s*${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА},\s*description:\s*${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА}`, 'g');
-  for (const m of s.matchAll(реУслуга)) {
-    if (m[1] === 'enterprise-solutions') continue; // общая заглушка, повторяется во всех категориях
-    if (!услуги.some((u) => u.slug === m[1])) услуги.push({ slug: m[1], name: подставитьЦены(m[2]), description: подставитьЦены(m[3]) });
-  }
 
   const i = await readFile(path.join(ROOT, 'data/industries.ts'), 'utf8');
   const реНиша = new RegExp(String.raw`slug:\s*slugify\(${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА}\),\s*name:\s*${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА},\s*description:\s*${КАВЫЧКА}${ТЕКСТ}${КАВЫЧКА}`, 'g');
@@ -148,54 +140,8 @@ async function readCatalog() {
     if (!ниши.some((n) => n.slug === slug)) ниши.push({ slug, name: подставитьЦены(m[2]), description: подставитьЦены(m[3]) });
   }
 
-  if (услуги.length === 0) throw new Error('не удалось прочитать услуги из data/services.ts');
   if (ниши.length === 0) throw new Error('не удалось прочитать ниши из data/industries.ts');
-  return { услуги, ниши };
-}
-
-/**
- * Страницы услуг. Заголовок и описание выводятся из названия и описания самой
- * услуги, поэтому у каждой страницы они свои, а не общий шаблон с подставленным
- * словом.
- */
-/**
- * Услуги, которые по смыслу дублируют соседнюю и потому не идут в поиск.
- * Замер показал совпадение текстов 62% и 70% — выше нашего порога в 60%.
- * Две страницы про одно и то же не выигрывают вдвое, они делят вес пополам.
- * В поиск идёт та, которую чаще ищут; вторая остаётся доступной на сайте.
- */
-const ДУБЛИРУЮТ_СОСЕДА = new Set(['brand-guidelines']);
-
-function servicePages(услуги, caseStudies) {
-  return услуги.map((u) => {
-    // Кейсы, где эта услуга реально была: имя клиента и город — из карточки,
-    // ничего придуманного. Так у каждой страницы появляется свой абзац.
-    const свои = caseStudies.filter((cs) =>
-      (cs.services || []).some((s) => s.toLowerCase().includes(u.name.toLowerCase().split(' ')[0]))
-    );
-    const строкаКейсов = свои.length
-      ? `Where we have done it: ${свои.slice(0, 3).map((cs) => `${cs.client} (${cs.industry}, ${cs.location})`).join('; ')}.`
-      : null;
-
-    return {
-      path: `/services/${u.slug}`,
-      title: TITLE.service(u.name),
-      description: DESCRIPTION.service(u.description),
-      service: { name: u.name, description: u.description },
-      h1: u.name,
-      intro: u.description,
-      body: [
-        строкаКейсов,
-        'This is one part of full-service marketing: we build what is missing and run all of it every month. One monthly fee, no setup fee, no contract.',
-      ].filter(Boolean),
-      // Правило из разбора архитектуры: страница идёт в поиск, только если у неё
-      // есть собственный проверяемый актив. Без наших работ в этой услуге текст
-      // получается общим, а десяток общих страниц — это дубли, за которые Google
-      // не награждает, а наказывает. Страница остаётся доступной, но не
-      // предлагается поиску как самостоятельная.
-      noindex: свои.length === 0 || ДУБЛИРУЮТ_СОСЕДА.has(u.slug),
-    };
-  });
+  return { ниши };
 }
 
 /** Страницы ниш: регистр названия сохраняется (HVAC остаётся HVAC), а текст
@@ -452,14 +398,13 @@ function academyPages({ разделы, модули, уроки }) {
 */
 async function собратьВсеСтраницы() {
   const caseStudies = await readCaseStudies();
-  const { услуги, ниши } = await readCatalog();
+  const { ниши } = await readCatalog();
   const посты = await readPosts();
   const ответы = await readAnswers();
   const академия = await readAcademy();
   return [
     ...PAGES,
     ...caseStudyPages(caseStudies),
-    ...servicePages(услуги, caseStudies),
     ...industryPages(ниши, caseStudies),
     ...postPages(посты),
     ...answerPages(ответы),
@@ -577,7 +522,7 @@ function buildSchema(page) {
     // полей. Значения нигде не противоречили, но поиск видел две записи об
     // одной конторе. Поля перенесены сюда, блок остался один.
     description:
-      'Full-service marketing for home service businesses: one team builds and runs the website, the ads and the follow-up every month.',
+      'A marketing department for home service businesses without hiring one: one team builds and runs the website, the ads, the profiles and the follow-up.',
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'contact@castells.media',
@@ -743,24 +688,19 @@ function relatedLinks(page, все) {
       .slice(0, 24);
 
   // Хабы ведут на своих детей: так вес доходит до страниц, ради которых всё
-  if (page.path === '/services') дети('/services/').forEach((p) => добавить(p.path, p.h1));
   if (page.path === '/industries') дети('/industries/').forEach((p) => добавить(p.path, p.h1));
   if (page.path === '/work') дети('/case-studies/').forEach((p) => добавить(p.path, p.h1));
   if (page.path === '/learn') дети('/learn/').forEach((p) => добавить(p.path, p.h1));
   if (page.path === '/blog') дети('/blog/').forEach((p) => добавить(p.path, p.h1));
 
-  // Страница услуги или ниши ведёт обратно на свой хаб и на соседей
-  if (page.path.startsWith('/services/')) {
-    добавить('/services', 'Everything that is included');
-    дети('/services/').slice(0, 6).forEach((p) => добавить(p.path, p.h1));
-  }
+  // Страница ниши ведёт обратно на свой хаб и на соседей
   if (page.path.startsWith('/industries/')) {
     добавить('/industries', 'All industries');
     дети('/industries/').slice(0, 6).forEach((p) => добавить(p.path, p.h1));
   }
   if (page.path.startsWith('/case-studies/')) {
     добавить('/work', 'All our work');
-    добавить('/services', 'Everything we run for you, every month');
+    добавить('/services', 'Everything we take over');
   }
   if (page.path.startsWith('/learn/')) {
     добавить('/learn', 'Other questions we get');
@@ -771,7 +711,7 @@ function relatedLinks(page, все) {
 
   // Главная ведёт на всё, что важно, включая локальную страницу
   if (page.path === '/') {
-    ['/work', '/services', '/pricing', '/learn', '/roseville-marketing-agency', '/about', '/contact']
+    ['/work', '/services', '/mosco', '/pricing', '/learn', '/roseville-marketing-agency', '/about', '/contact']
       .forEach((путь) => {
         const p = все.find((x) => x.path === путь);
         if (p) добавить(путь, p.h1);
@@ -932,7 +872,7 @@ async function main() {
   console.log(`prerender: страниц с собственными тегами — ${written}`);
   console.log(`  из них кейсов — ${сколько('/case-studies/')}`);
   console.log(
-    `  из них услуг — ${сколько('/services/')}, ниш — ${сколько('/industries/')}, ` +
+    `  из них ниш — ${сколько('/industries/')}, ` +
     `статей — ${сколько('/blog/')}, ответов — ${сколько('/learn/')}, ` +
     `курсов — ${разделовАкадемии}, уроков — ${уроковАкадемии}`,
   );
@@ -1184,7 +1124,7 @@ async function selfTest() {
   const сторонаБраузера = await readFile(path.join(ROOT, 'lib/pageMeta.ts'), 'utf8');
 
   t('генератор берёт шаблоны заголовков из общего файла', () =>
-    этотФайл.includes('TITLE, DESCRIPTION') && /TITLE\.(service|industry|post|answer|caseStudy)\(/.test(этотФайл));
+    этотФайл.includes('TITLE, DESCRIPTION') && /TITLE\.(industry|post|answer|caseStudy)\(/.test(этотФайл));
   t('в генераторе не осталось вписанных шаблонов заголовка', () =>
     !/title:\s*`[^`]*\| Castells Media`/.test(этотФайл));
   t('сторона браузера читает те же шаблоны', () =>
@@ -1192,7 +1132,7 @@ async function selfTest() {
   t('сторона браузера не завела своих шаблонов', () =>
     !/`[^`]*\| Castells Media`/.test(сторонаБраузера));
   t('шаблоны покрывают все виды страниц, создаваемых на лету', () =>
-    ['service', 'industry', 'post', 'answer', 'caseStudy'].every((в) => typeof TITLE[в] === 'function'));
+    ['industry', 'post', 'answer', 'caseStudy'].every((в) => typeof TITLE[в] === 'function'));
 
   // ── Цены: один источник, и код не течёт в текст (2026-08-24) ─────────
   // Четыре наши цены были вписаны руками примерно в шестьдесят мест девяти
@@ -1221,10 +1161,15 @@ async function selfTest() {
   const оффер = await import('../config/offer.mjs');
   t('оффер на месте: четыре части, условия и шаги', () =>
     оффер.OFFER_PARTS.length === 4 && оффер.OFFER_TERMS.length >= 4 && оффер.OFFER_STEPS.length >= 3
-    && оффер.OFFER_PARTS.every((ч) => ч.title && ч.promise && ч.includes.length > 0 && ч.slugs.length > 0));
-  const каталогУслуг = await readFile(path.join(ROOT, 'data/services.ts'), 'utf8');
-  t('каждая страница, на которую ссылается оффер, есть в каталоге услуг', () =>
-    оффер.OFFER_PARTS.every((ч) => ч.slugs.every((slug) => каталогУслуг.includes(`slug: '${slug}'`))));
+    && оффер.OFFER_PARTS.every((ч) => ч.title && ч.promise && ч.includes.length > 0));
+  // 4 декабря 2026: страниц отдельных услуг больше нет. Сторож следит за тремя
+  // вещами сразу: каталог не вернулся, генератор таких страниц не создаёт, а
+  // старые адреса не превратились в 404.
+  t('страниц отдельных услуг на сайте нет', () => !allPages.some((стр) => стр.path.startsWith('/services/')));
+  const перенаправления = JSON.parse(await readFile(path.join(ROOT, 'vercel.json'), 'utf8')).redirects;
+  t('старые адреса услуг ведут на общую страницу', () =>
+    перенаправления.some((п) => п.source === '/services/:slug' && п.destination === '/services'));
+  t('фразы «одна плата за всю работу» на сайте нет', () => !JSON.stringify(оффер).includes('for all of the work'));
   // Сторож против возврата: голая цена в коде — это вторая копия правды.
   // Ищем по ВСЕМУ дереву исходников, кроме самого источника, и не считаем
   // упоминания внутри комментариев: там цены называются в объяснении того,

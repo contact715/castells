@@ -15,20 +15,32 @@ import SchemaMarkup from '../ui/SchemaMarkup';
 */
 const FAQS = [
   {
-    question: "What exactly do you take over?",
-    answer: "All of it: the website, your Google and Yelp profiles, ads on Google, Meta and Yelp, the CRM and follow-up, reviews, tracking and the weekly report. If something is missing, we build it. After that we run it every month. You keep doing the jobs and answering the customers we bring."
+    question: "What does “your marketing department” mean?",
+    answer: "One person from our side runs all of your marketing the way a head of marketing would, with a team behind them. They plan it, get the site, ads, profiles and follow-up done, and answer for how it works together. You do not hire, train or manage anyone."
+  },
+  {
+    question: "Will I have to keep asking what you are doing?",
+    answer: "No. Every week we come to you: what was done, what it brought and what is next. If we need a decision, we send one question with our own answer to it, and you say yes or no. The rest of the week you do your jobs and we do ours."
   },
   {
     question: "How much does it cost?",
-    answer: "It is one monthly fee for all of the work. The number depends on your trade, your city and how much has to be built first, so we name it on the first call, before you pay anything. The ad budget is separate: you pay it straight to Google, Meta or Yelp, and we never take a cut of it."
+    answer: "There is one monthly fee for running all of it, and your new website is inside it. We name it on the first call, once we know your trade, your city and what you already have. An extra specialist, the Mosco subscription and your ad budget are separate lines, and you see each of them before you pay."
   },
   {
     question: "Is there a setup fee or a contract?",
-    answer: "Neither. The website, the ad accounts and the CRM are built as part of the monthly work, not billed as separate projects. It is month to month: no minimum term, no notice period, no cancellation fee."
+    answer: "Neither. The website, the ad accounts and the system for requests are built as part of the monthly work. It is month to month: no minimum term, no notice period, no cancellation fee."
   },
   {
     question: "Can I buy just a website or just an ad setup?",
-    answer: "No. We used to sell them separately and stopped. A site with no traffic and a campaign nobody watches both look like marketing and bring nothing. We take a business on when we can run the whole path, from the search to the booked job."
+    answer: "No. A site with no traffic and a campaign nobody watches both look like marketing and bring nothing. We take a company on when we can run the whole way, from the ad to the review."
+  },
+  {
+    question: "Why do you start with one service?",
+    answer: "Because one line that works is worth more than five that half work. We get one service right, from the ad to the review. Then adding budget, a city or the next service is the same steps again."
+  },
+  {
+    question: "What is Mosco, and do I need it?",
+    answer: "It is the system where your calls, forms and messages land, and where follow-up and booking happen. We are an official Mosco partner: we set it up and run it for you. Castells and Mosco share a founder, and we would rather say that ourselves. The subscription is a separate line you agree to first."
   },
   {
     question: "Who owns the site and the ad accounts?",
@@ -40,7 +52,7 @@ const FAQS = [
   },
   {
     question: "What do you need from me?",
-    answer: "Photos and short videos from real jobs, a phone is enough. Someone who answers the requests we bring. And a few minutes a week to read the report and tell us what turned into paid work."
+    answer: "Someone who picks up when a customer is connected, photos from real jobs (a phone is enough), and a few minutes a week to read the report and tell us what turned into paid work."
   }
 ];
 

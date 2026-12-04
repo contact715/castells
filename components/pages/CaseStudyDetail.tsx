@@ -5,12 +5,12 @@ import { Button } from '../ui/Button';
 import SEO from '../ui/SEO';
 import SchemaMarkup from '../ui/SchemaMarkup';
 import { Breadcrumbs } from '../ui/Breadcrumbs';
+import CaseCover, { coverAlt } from '../ui/CaseCover';
 import { CASE_STUDIES } from '../../constants';
 import type { CaseStudy } from '../../constants';
 import type { NavigateFn } from '../../types';
 import { findAuthorById, AUTHORS } from '../../data/authors';
 import { buildAuthorPath, buildCaseStudyPath } from '../../lib/routes';
-import OptimizedImage from '../ui/OptimizedImage';
 
 /*
   Страница кейса, переписана 8 октября 2026 в редакционном стиле статей
@@ -94,7 +94,10 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
   const author = findAuthorById('dmitrii') || AUTHORS[0];
   const path = buildCaseStudyPath(data.id);
   const results = data.results?.filter((r) => r.value) ?? [];
-  const others = CASE_STUDIES.filter((cs) => cs.id !== data.id).slice(0, 3);
+  /* Следующие по списку, а не всегда первые три: так кейсы можно листать подряд. */
+  const pictured = CASE_STUDIES.filter((cs) => cs.image);
+  const at = pictured.findIndex((cs) => cs.id === data.id);
+  const others = [...pictured.slice(at + 1), ...pictured.slice(0, Math.max(at, 0))].slice(0, 3);
 
   const words = [data.description, data.challenge, data.solution, data.testimonial?.quote, ...(data.keyFeatures ?? [])]
     .filter(Boolean)
@@ -105,6 +108,7 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
   const facts: { label: string; value: React.ReactNode }[] = [
     ...(data.location ? [{ label: 'Location', value: data.location }] : []),
     ...(data.services?.length ? [{ label: 'What we did', value: data.services.join(', ') }] : []),
+    ...(data.status ? [{ label: 'Where it stands', value: data.status }] : []),
     ...(data.website
       ? [{
           label: 'Live site',
@@ -215,20 +219,18 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
                 transition={{ duration: 0.45 }}
                 className="mb-14 md:mb-16"
               >
-                <div className="aspect-[16/10] md:aspect-[2/1] rounded-card overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
-                  <OptimizedImage
+                <div className="relative aspect-[16/10] rounded-card overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                  <img
                     src={data.image}
-                    alt={`Home page of the ${data.client} website built by Castells Media`}
-                    className="w-full h-full object-cover object-top"
+                    alt={coverAlt(data.client, data.cover)}
+                    className="absolute inset-0 w-full h-full! object-cover object-top"
                     loading="eager"
-                    width={1600}
-                    height={1000}
-                    sizes="(min-width: 1536px) 1488px, 100vw"
                   />
                 </div>
                 <figcaption className="mt-3 text-sm text-text-secondary dark:text-white/55">
-                  The site we built for {data.client}
-                  {data.website && <>, live at {hostOf(data.website)}</>}.
+                  {coverAlt(data.client, data.cover)}
+                  {data.website && data.cover !== 'brand' && <>, live at {hostOf(data.website)}</>}.
+                  {data.status && <> {data.status}.</>}
                 </figcaption>
               </motion.figure>
             )}
@@ -269,7 +271,7 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
             {data.keyFeatures && data.keyFeatures.length > 0 && (
               <motion.section {...reveal} aria-labelledby="delivered" className={row}>
                 <h2 id="delivered" className={sideHead}>What we delivered</h2>
-                <ol className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <ol className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {data.keyFeatures.map((item, i) => (
                     <li
                       key={item}
@@ -283,6 +285,35 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
                   ))}
                 </ol>
               </motion.section>
+            )}
+
+            {data.gallery && data.gallery.length > 0 && (
+              <section aria-label={`More of the work for ${data.client}`} className="py-10 md:py-12 border-t border-black/10 dark:border-white/10">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  {data.gallery.map((shot, i) => {
+                    /* Непарный последний кадр растягиваем, чтобы в сетке не было дыры. */
+                    const narrow = data.gallery!.filter((g) => !g.wide);
+                    const alone = narrow.length % 2 === 1 && narrow[narrow.length - 1] === shot;
+                    const full = shot.wide || alone;
+                    return (
+                      <li key={shot.src} className={full ? 'md:col-span-2' : ''}>
+                        <figure>
+                          <div className={`relative rounded-card overflow-hidden bg-white border border-black/5 dark:border-white/10 ${full ? '' : 'aspect-[16/10]'}`}>
+                            <img
+                              src={shot.src}
+                              alt={`${data.client}: ${shot.caption}`}
+                              loading={i < 2 ? 'eager' : 'lazy'}
+                              decoding="async"
+                              className={full ? 'block w-full' : `absolute inset-0 w-full h-full! ${shot.whole ? 'object-contain' : 'object-cover'}`}
+                            />
+                          </div>
+                          <figcaption className="mt-3 text-sm text-text-secondary dark:text-white/55">{shot.caption}</figcaption>
+                        </figure>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             )}
 
             {data.testimonial && (
@@ -339,8 +370,12 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
                     <a
                       href={buildCaseStudyPath(other.id)}
                       onClick={appLink(() => onNavigate('case-study', { id: other.id }))}
-                      className="group h-full flex flex-col bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 rounded-card p-5 md:p-6 hover:border-black/20 dark:hover:border-white/30 transition-colors"
+                      className="group h-full flex flex-col bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 rounded-card overflow-hidden hover:border-black/20 dark:hover:border-white/30 transition-colors"
                     >
+                      <span className="relative block aspect-[16/10] overflow-hidden">
+                        <CaseCover image={other.image} cover={other.cover} client={other.client} className="absolute inset-0 w-full h-full! object-cover object-top" />
+                      </span>
+                      <span className="flex flex-col grow p-5 md:p-6">
                       <span className="block text-[11px] font-semibold tracking-wide text-text-secondary dark:text-white/50 mb-2">
                         {other.industry}
                       </span>
@@ -353,6 +388,7 @@ const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({ onNavigate, project }
                       <span className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-text-primary dark:text-white group-hover:text-accent-text transition-colors">
                         Read case
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
                       </span>
                     </a>
                   </li>

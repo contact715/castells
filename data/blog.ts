@@ -64,7 +64,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How our fee works',
         body: [
-          'We charge one monthly fee for all of the work: the website, the local profiles, the ads, the follow-up and the weekly report. We do not sell these separately, and there is no setup fee. What has to be built is built inside the monthly fee.',
+          'We charge one monthly fee for running all of it: the website, the local profiles, the ads, the follow-up and the weekly report. We do not sell these separately, and there is no setup fee: the new website is built inside the monthly fee. An extra specialist, the Mosco subscription or a photo shoot is a separate line, agreed before you pay for it.',
           'The number depends on three things: how much has to be built first, how many channels your trade and city need, and how many services and cities you cover. We name it on the first call, before you pay anything.',
         ],
       },

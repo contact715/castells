@@ -33,9 +33,9 @@ const HowWeStart: React.FC<HowWeStartProps> = ({ onNavigate }) => {
         <div className="mb-10 md:mb-12 max-w-2xl">
           <SectionMark>How we start</SectionMark>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tight text-text-primary dark:text-white">
-            From nothing
+            First we call your company
             <br />
-            <span className="text-accent-text italic font-semibold">to marketing that runs every month</span>
+            <span className="text-accent-text italic font-semibold">like a customer would</span>
           </h2>
         </div>
 
@@ -56,15 +56,15 @@ const HowWeStart: React.FC<HowWeStartProps> = ({ onNavigate }) => {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <p className="text-text-secondary dark:text-white/60 leading-relaxed max-w-xl">
-            Already have a site or running ads? Then we start from what you have and build only what
-            is missing.
+            Most owners have never seen their own company from the outside. You get what we saw, even if
+            you decide not to work with us.
           </p>
           <a
             href="/contact"
             onClick={goToContact}
             className="inline-flex items-center gap-2 self-start sm:self-auto shrink-0 px-6 py-3 rounded-button bg-black text-white dark:bg-white dark:text-black font-medium text-[15px] hover:opacity-90 transition-opacity"
           >
-            Talk to us
+            Test my company
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

@@ -52,14 +52,16 @@ const WorkCard: React.FC<{
             <div className="relative aspect-[16/10] overflow-hidden">
                 <CaseCover
                     image={project.image}
+                    cover={project.cover}
                     client={project.client}
                     industry={project.industry}
-                    className="w-full h-full object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="absolute inset-0 w-full h-full! object-cover object-top"
                 />
-                <span className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-black/70 text-white text-[10px] font-semibold tracking-wide">
-                    {project.year} · {project.industry}
-                </span>
+                {project.status && (
+                    <span className="absolute left-3 bottom-3 px-3 py-1.5 rounded-element bg-lime text-forest text-xs font-semibold">
+                        {project.status}
+                    </span>
+                )}
             </div>
         </button>
 
@@ -75,7 +77,7 @@ const WorkCard: React.FC<{
             </button>
             {project.location && (
                 <p className="text-xs font-semibold tracking-wide text-text-secondary dark:text-white/50 mb-4">
-                    {project.location}
+                    {project.industry} · {project.location}
                 </p>
             )}
 
@@ -164,7 +166,7 @@ const WorkPage: React.FC<WorkPageProps> = React.memo(({ onNavigate }) => {
                         ]}
                         badge="Our work"
                         title="Clients you can look up"
-                        description="Every company here is real. Where we built the site, the link opens it — check it yourself before you talk to us."
+                        description="Every company here is real. Where we built the site, the link opens it. Where the work is still going, we say so."
                         onNavigate={onNavigate}
                     />
 
@@ -201,7 +203,7 @@ const WorkPage: React.FC<WorkPageProps> = React.memo(({ onNavigate }) => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                        {projects.map((project, index) => (
+                        {projects.filter((project) => project.image).map((project, index) => (
                             <WorkCard
                                 key={project.id}
                                 project={project}
@@ -210,6 +212,37 @@ const WorkPage: React.FC<WorkPageProps> = React.memo(({ onNavigate }) => {
                             />
                         ))}
                     </div>
+
+                    {/*
+                        Клиенты, с которыми снимков нет. Чёрная плашка с инициалами
+                        выглядела пустой работой, поэтому они идут строками.
+                    */}
+                    {projects.some((project) => !project.image) && (
+                        <section aria-labelledby="also" className="mt-16 md:mt-20">
+                            <h2 id="also" className="font-display text-2xl md:text-3xl font-normal text-text-primary dark:text-white mb-6">
+                                We also worked with
+                            </h2>
+                            <ul className="border-t border-black/10 dark:border-white/10">
+                                {projects.filter((project) => !project.image).map((project) => (
+                                    <li key={project.id} className="border-b border-black/10 dark:border-white/10">
+                                        <a
+                                            href={`/case-studies/${project.id}`}
+                                            onClick={(event) => {
+                                                event.preventDefault();
+                                                onNavigate('case-study', { id: project.id, name: project.client });
+                                            }}
+                                            className="group grid grid-cols-[1fr_auto] md:grid-cols-[1.2fr_1fr_1.6fr_auto] gap-x-6 gap-y-1 items-baseline py-5"
+                                        >
+                                            <span className="font-display text-xl md:text-2xl text-text-primary dark:text-white group-hover:text-accent-text transition-colors">{project.client}</span>
+                                            <span className="max-md:col-start-1 text-text-secondary dark:text-white/60">{project.location === 'Various' ? project.industry : project.location}</span>
+                                            <span className="max-md:col-start-1 text-text-secondary dark:text-white/60">{project.services.join(', ')}</span>
+                                            <ArrowUpRight className="w-4 h-4 text-accent-text max-md:row-start-1 max-md:col-start-2" aria-hidden="true" />
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
 
                     {projects.length === 0 && (
                         <p className="text-text-secondary dark:text-white/60 py-16 text-center">

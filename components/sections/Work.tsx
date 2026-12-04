@@ -193,7 +193,6 @@ const StackCard: React.FC<{ project: CaseStudy; index: number; onClick: () => vo
             client={project.client}
             industry={project.industry}
             className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-700"
-            sizes="(max-width: 768px) 100vw, 92vw"
           />
           )
         ) : (
@@ -202,7 +201,6 @@ const StackCard: React.FC<{ project: CaseStudy; index: number; onClick: () => vo
             client={project.client}
             industry={project.industry}
             className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-700"
-            sizes="(max-width: 768px) 100vw, 92vw"
           />
         )}
 

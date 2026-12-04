@@ -50,8 +50,8 @@ const DEFAULT_GUARANTEES: Guarantee[] = [
   },
   {
     icon: Clock,
-    title: 'One fee, no setup fee',
-    description: 'One monthly fee covers the build and the running. You hear the number on the first call, before you pay anything.'
+    title: 'No setup fee',
+    description: 'The new website is built inside the monthly fee. You hear the number on the first call, before you pay anything.'
   },
   {
     icon: Headphones,
