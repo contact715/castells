@@ -107,6 +107,18 @@ export const PAGES = [
       'Tell us what your business does and where, and we will say plainly whether we can help. WhatsApp and Telegram get the fastest answer.',
   },
   {
+    path: '/book',
+    title: 'Book a free 30-minute call | Castells Media',
+    description:
+      'Pick a time for a free video call about your business: more calls from ads, a new website, logo and brand, or Mosco. No card, no contract.',
+    h1: "Let's talk. Pick a time.",
+    intro: 'A video call on Google Meet: tap the link we text you, no camera needed.',
+    body: ['Rather talk now? Call (916) 619-6006.'],
+    /* Скрипт записи грузится заранее, а ежедневный осмотр Mosco находит его в
+       готовом HTML: сам он страницу не исполняет. */
+    preloadScript: 'https://mosco-api-production.up.railway.app/static/booking/mosco-booking.js',
+  },
+  {
     path: '/industries',
     title: 'Industries we work with | Castells Media',
     description:

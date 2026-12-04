@@ -14,7 +14,8 @@ const getSystemTheme = (): 'dark' | 'light' => {
 
 // Function to apply theme
 const applyTheme = (theme: 'dark' | 'light') => {
-  if (theme === 'dark') {
+  // Страница записи всегда светлая (lib/hooks/useLightOnly.ts), без вспышки тёмного при загрузке.
+  if (theme === 'dark' && window.location.pathname.replace(/\/$/, '') !== '/book') {
     document.documentElement.classList.add('dark');
   } else {
     document.documentElement.classList.remove('dark');

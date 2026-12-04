@@ -91,6 +91,8 @@ export const routeFromPathname = (pathname: string): { page: PageView; data?: Na
       return { page: 'blog' };
     case '/contact':
       return { page: 'contact' };
+    case '/book':
+      return { page: 'book' };
     case '/team':
       return { page: 'team' };
     case '/services':
@@ -156,6 +158,8 @@ export const pathnameFromRoute = (page: PageView, data?: NavigationData | null):
       return buildBlogPostPath(data?.id);
     case 'contact':
       return '/contact';
+    case 'book':
+      return '/book';
     case 'team':
       return '/team';
     case 'author':

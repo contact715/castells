@@ -45,6 +45,7 @@ const WorkPage = lazyWithRetry(() => import('./components/pages/WorkPage'));
 const AboutPage = lazyWithRetry(() => import('./components/pages/AboutPage'));
 const NotFound = lazyWithRetry(() => import('./components/pages/NotFound'));
 const ContactPage = lazyWithRetry(() => import('./components/pages/ContactPage'));
+const BookPage = lazyWithRetry(() => import('./components/pages/BookPage'));
 const TeamPage = lazyWithRetry(() => import('./components/pages/TeamPage'));
 const AuthorPage = lazyWithRetry(() => import('./components/pages/AuthorPage'));
 const BlogPage = lazyWithRetry(() => import('./components/pages/BlogPage'));
@@ -150,14 +151,17 @@ function App() {
         {/* Skip to main content for accessibility */}
         <SkipToContent />
         
-        {/* Cookie Consent — hide on standalone pages (lead-form, lead-thank-you) */}
-        {currentPage !== 'lead-form' && currentPage !== 'lead-thank-you' && <CookieConsent />}
+        {/* Cookie Consent — hide on standalone pages (lead-form, lead-thank-you).
+            На /book полоса стоит внутри страницы: поверх блока записи Mosco не
+            должно лежать ничего, иначе он не засчитает нажатие. По той же
+            причине там нет полосы чтения и кнопки «наверх», а шапка не липкая. */}
+        {currentPage !== 'book' && currentPage !== 'lead-form' && currentPage !== 'lead-thank-you' && <CookieConsent />}
         
         {/* Reading Progress Bar */}
-        <ReadingProgress />
+        {currentPage !== 'book' && <ReadingProgress />}
         
         {/* Back to Top Button */}
-        <BackToTop />
+        {currentPage !== 'book' && <BackToTop />}
         
         {/* Keyboard Shortcuts */}
         <KeyboardShortcuts
@@ -172,7 +176,7 @@ function App() {
         
         <div className="relative z-10">
           <LazyMotion features={domAnimation}>
-            {currentPage !== 'not-found' && currentPage !== 'thank-you' && currentPage !== 'lead-form' && currentPage !== 'lead-thank-you' && <NavBar onNavigate={navigateTo} />}
+            {currentPage !== 'not-found' && currentPage !== 'thank-you' && currentPage !== 'lead-form' && currentPage !== 'lead-thank-you' && <NavBar onNavigate={navigateTo} still={currentPage === 'book'} />}
 
             <main id="main-content" role="main">
               <Suspense fallback={<PageLoader />}>
@@ -243,6 +247,8 @@ function App() {
               {currentPage === 'contact' && (
                 <ContactPage onNavigate={navigateTo} />
               )}
+
+              {currentPage === 'book' && <BookPage />}
 
               {currentPage === 'team' && (
                 <TeamPage
