@@ -32,7 +32,7 @@ export const BUSINESS = {
   booking: {
     key: 'wk_OxWn7Sdw5LolnJw-mVzZcYyo15gU_4Hz',
     script: 'https://mosco-api-production.up.railway.app/static/booking/mosco-booking.js',
-    page: 'https://www.mosco.page/book/castells-test',
+    page: 'https://www.mosco.page/book/castells',
   },
 
   // Social media (update when real profiles exist)
