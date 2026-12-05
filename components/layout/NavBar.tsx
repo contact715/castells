@@ -36,9 +36,11 @@ import { cn } from '../../lib/utils';
 
 interface NavBarProps {
   onNavigate?: (page: PageView, data?: NavigationData) => void;
+  /** Страница записи: шапка уезжает вместе со страницей и без переключателя темы. */
+  still?: boolean;
 }
 
-const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
+const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate, still }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const перейти = useCallback(
@@ -90,7 +92,7 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
     'text-sm font-medium text-text-secondary hover:text-text-primary dark:hover:text-white transition-colors px-2.5 py-2 cursor-pointer';
 
   return (
-    <Navbar>
+    <Navbar className={still ? 'absolute' : undefined}>
       {/* ── Десктоп ── */}
       <NavBody>
         <motion.div
@@ -151,7 +153,7 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
 
           <div className="flex items-center gap-3">
             <Search onNavigate={изПоиска} />
-            <AnimatedThemeToggler className="w-8 h-8 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 rounded-full" />
+            {!still && <AnimatedThemeToggler className="w-8 h-8 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 rounded-full" />}
             <Button
               href="/contact"
               size="sm"
@@ -180,7 +182,7 @@ const NavBar: React.FC<NavBarProps> = React.memo(({ onNavigate }) => {
             <span className="font-display text-2xl font-bold text-text-primary tracking-tight">Caste//s</span>
           </div>
           <div className="flex items-center gap-2">
-            <AnimatedThemeToggler className="w-8 h-8 flex items-center justify-center" />
+            {!still && <AnimatedThemeToggler className="w-8 h-8 flex items-center justify-center" />}
             <MobileNavToggle isOpen={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} />
           </div>
         </MobileNavHeader>

@@ -691,7 +691,7 @@ function buildHead(page) {
   return `    <title>${escape(page.title)}</title>
     <meta name="description" content="${escape(page.description)}" />
     <meta name="robots" content="${robots}" />
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${page.preloadScript ? `\n    <link rel="preload" href="${page.preloadScript}" as="script" />` : ''}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${escape(SITE.name)}" />
     <meta property="og:locale" content="en_US" />

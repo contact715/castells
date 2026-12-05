@@ -30,6 +30,7 @@ export type PageView =
   | 'blog'
   | 'blog-post'
   | 'contact'
+  | 'book'
   | 'not-found'
   | 'team'
   | 'author'

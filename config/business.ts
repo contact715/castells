@@ -28,6 +28,13 @@ export const BUSINESS = {
   telegram: 'https://t.me/+19166196006',
   bookCall: 'https://calendar.app.google/3ydSwahZK2uNw6EA8',
 
+  // Своя страница записи /book (MD-2024). Ключ публичный, `page` — запасной адрес.
+  booking: {
+    key: 'wk_OxWn7Sdw5LolnJw-mVzZcYyo15gU_4Hz',
+    script: 'https://mosco-api-production.up.railway.app/static/booking/mosco-booking.js',
+    page: 'https://www.mosco.page/book/castells',
+  },
+
   // Social media (update when real profiles exist)
   social: {
     linkedin: '',

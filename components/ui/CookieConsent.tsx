@@ -9,8 +9,14 @@ interface CookiePreferences {
   marketing: boolean;
 }
 
-const CookieConsent: React.FC = React.memo(() => {
-  const [isVisible, setIsVisible] = useState(false);
+interface CookieConsentProps {
+  /** Страница записи: полоса стоит в потоке страницы и ничего собой не закрывает. */
+  inFlow?: boolean;
+}
+
+const CookieConsent: React.FC<CookieConsentProps> = React.memo(({ inFlow = false }) => {
+  // В потоке полоса видна с первого кадра, иначе она столкнёт уже показанную страницу.
+  const [isVisible, setIsVisible] = useState(() => inFlow && !localStorage.getItem('cookie-consent'));
   const [showPreferences, setShowPreferences] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     essential: true, // Always true, can't be disabled
@@ -83,15 +89,37 @@ const CookieConsent: React.FC = React.memo(() => {
 
   if (!isVisible) return null;
 
+  if (inFlow && !showPreferences) {
+    const choice = 'flex-1 lg:flex-none whitespace-nowrap min-h-11 rounded-lg border border-[#dadada] bg-white px-4 text-sm font-semibold text-[#1a1a1a] hover:border-[#1a1a1a]';
+    return (
+      <section aria-label="Cookies" className="mt-2 mb-4 rounded-card bg-white px-4 pt-3 pb-1 lg:mt-0 lg:mb-10 lg:flex lg:items-center lg:gap-6 lg:px-8 lg:py-3">
+        <p className="text-[0.9375rem] leading-[1.45] text-[#1a1a1a] lg:flex-1">
+          Cookies show us which pages work. Say no and everything still works.
+        </p>
+        <div className="mt-2 flex gap-2 lg:mt-0">
+          <button type="button" onClick={handleRejectAll} className={choice}>Reject all</button>
+          <button type="button" onClick={handleAcceptAll} className={choice}>Accept all</button>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowPreferences(true)}
+          className="min-h-11 text-sm text-accent-text underline underline-offset-2"
+        >
+          Customize
+        </button>
+      </section>
+    );
+  }
+
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ y: 100, opacity: 0 }}
+          initial={inFlow ? false : { y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed bottom-0 left-0 right-0 z-9999 p-4 md:p-6"
+          className={inFlow ? 'mt-2 mb-4 lg:mt-0 lg:mb-10' : 'fixed bottom-0 left-0 right-0 z-9999 p-4 md:p-6'}
           role="dialog"
           aria-labelledby="cookie-consent-title"
           aria-describedby="cookie-consent-description"
